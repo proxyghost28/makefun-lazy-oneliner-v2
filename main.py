@@ -1,7 +1,7 @@
 """Write one competition line to entry.txt."""
 from pathlib import Path
 
-LINE = ""
+LINE = "I was going to write a lazy joke, but then I realized effort is just delayed disappointment with extra steps."
 
 
 def out_dir() -> Path:
@@ -20,3 +20,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
