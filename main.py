@@ -1,23 +1,22 @@
-"""Write one competition line to entry.txt."""
+import os
 from pathlib import Path
 
-LINE = "I was going to write a lazy joke, but then I realized effort is just delayed disappointment with extra steps."
+LINE = "My ambition filed a ticket labeled cm2p7-beta and marked itself won't-fix."
 
 
-def out_dir() -> Path:
+def lazy_box():
     g = Path("/output")
-    if g.is_dir():
+    if os.name != "nt" and g.is_dir():
         g.mkdir(parents=True, exist_ok=True)
         return g
-    p = Path("output")
-    p.mkdir(parents=True, exist_ok=True)
-    return p
+    d = Path("output")
+    d.mkdir(parents=True, exist_ok=True)
+    return d
 
 
-def main() -> None:
-    (out_dir() / "entry.txt").write_text(LINE.strip() + "\n", encoding="utf-8")
+def dump_joke():
+    (lazy_box() / "entry.txt").write_text(LINE.strip() + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
-
+    dump_joke()
